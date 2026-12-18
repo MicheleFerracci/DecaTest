@@ -110,3 +110,37 @@ git rebase --continue
 git push -u origin feature/modello-ml
 
 
+
+
+# ==============================================================================
+# SCENARIO: 🚧 Michele sta facendo test sporchi su un branch suo non ancora pushato tipo 'feature/eda-clienti' (query a metà,
+# print di debug, file nuovi non tracciati).
+# URGENZA 🔥: Collega X chiede a Michele di controllare subito un bug su 'main'.
+# PROBLEMA: Git blocca il cambio branch (o porta dietro i file sporchi) e Michele
+# NON vuole fare un commit "spazzatura" del lavoro incompleto.
+# ==============================================================================
+
+# 1. 📦 Michele mette da parte tutto il lavoro in corso in un "cassetto" temporaneo
+# Flag: -u (--include-untracked) -> fondamentale in ambito Data! Salva anche i file nuovi
+# non ancora aggiunti con 'git add' (es. un nuovo script .py o .sql appena creato)
+# Flag: -m (--message) -> dà un'etichetta leggibile allo stash per riconoscerlo dopo
+git stash push -u -m "wip: test query segmentazione clienti"
+
+# 2. 🧹 Verifica che l'area di lavoro ora sia completamente pulita
+git status
+
+# 3. 🔀 Michele può ora spostarsi liberamente sul branch di Collega X per aiutarlo
+git switch fix/bug-pipeline
+
+# 4. 🤝 [Michele controlla il codice di Collega X, fa test o pusha un fix...]
+
+# 5. 🔙 Risolta l'emergenza, Michele torna sul proprio branch di lavoro
+git switch feature/eda-clienti
+
+# 6. 📋 (Opzionale) Controlla l'elenco dei "cassetti" salvati
+git stash list
+
+# 7. 📂 Michele riprende il lavoro esattamente da dove lo aveva interrotto
+# Comando: 'pop' -> estrae l'ultimo stash, riapplica le modifiche E lo cancella dalla lista
+git stash pop
+# Alternativa prudente: git stash apply -> riapplica le modifiche MA lascia una copia nel cassetto (utile se temi conflitti)
