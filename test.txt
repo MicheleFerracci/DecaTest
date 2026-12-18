@@ -1,2 +1,6 @@
 Questo è un test da VSCode
 Modifica dal primo branch.
+
+
+20261218
+oggi vediamo lo scenario 2 sul rebase
